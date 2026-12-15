@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Błażej Grzywacz — Portfolio</title>
+  <meta name="description" content="Portfolio Błażeja Grzywacza — montaż wideo, grafika rastrowa, grafika wektorowa, modelowanie 3D, druk 3D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a href="#top" class="logo">Błażej Grzywacz</a>
+    </div>
+    <nav>
+      <a href="#about">O mnie</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#education">Wykształcenie</a>
+      <a href="#work">Doświadczenie</a>
+      <a href="#research">Prace naukowe</a>
+      <a href="#courses">Kursy</a>
+      <a href="#skills">Umiejętności</a>
+      <a href="#languages">Języki</a>
+      <a href="#interests">Zainteresowania</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="top" class="hero">
+      <h1>Błażej Grzywacz</h1>
+      <p class="tagline">Montaż wideo · grafika rastrowa · grafika wektorowa · modelowanie 3D · druk 3D</p>
+    </section>
+
+    <section id="about" class="about reveal">
+      <h2>O mnie</h2>
+      <p>
+        Stale podnoszę kwalifikacje, od teorii do praktycznych wdrożeń. Szukam firmy,
+        w której będę mógł dalej się rozwijać i wykorzystać zdobytą wiedzę w realnych
+        projektach. Zależy mi na pracy opartej na praktyce, dokładności i konkretnych efektach.
+        Od maja 2025 roku hobbystycznie prowadzę własny kanał "Geekozaurr" na YouTube, TikToku,
+        Instagramie i Facebooku, gdzie publikuję autorskie materiały wideo.
+      </p>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section id="portfolio" class="portfolio reveal">
+      <h2>Portfolio</h2>
+
+      <!-- ===== MONTAŻ WIDEO ===== -->
+      <div class="portfolio-group">
+        <h3 class="group-title">Montaż wideo</h3>
+        <div class="grid">
+
+          <!-- YouTube — długi film -->
+          <article class="card video-card reveal">
+            <span class="video-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
+              </svg>
+            </span>
+            <h4>Jak poznać całe uniwersum Wiedźmina?</h4>
+            <p class="card-subtitle">długa treść</p>
+            <p>Przykładowy film w długiej formie na platformie YouTube.</p>
+            <a href="https://youtu.be/wSXNvV8fU60?si=mijw0pODjwJP_l1Q" target="_blank" rel="noopener">Zobacz na YouTube →</a>
+          </article>
+
+          <!-- YouTube Shorts -->
+          <article class="card video-card reveal">
+            <span class="video-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+                <rect x="6" y="2" width="12" height="20" rx="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M10.5 8.5v7l5.5-3.5-5.5-3.5z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h4>Najbardziej irytujące rzeczy w grach – brak wydań fizycznych</h4>
+            <p class="card-subtitle">krótka forma</p>
+            <p>Przykładowy film w krótkiej formie na platformie YouTube.</p>
+            <a href="https://www.youtube.com/shorts/lEL0ivb5eTU" target="_blank" rel="noopener">Zobacz na YouTube →</a>
+          </article>
+
+          <!-- Instagram Reel -->
+          <article class="card video-card reveal">
+            <span class="video-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <h4>Najlepsze animacje dla dorosłych – Primal</h4>
+            <p class="card-subtitle">krótka forma</p>
+            <p>Przykładowy film w krótkiej formie na platformie Instagram.</p>
+            <a href="https://www.instagram.com/reel/DZvB9FLoITl/" target="_blank" rel="noopener">Zobacz na Instagramie →</a>
+          </article>
+
+          <!-- TikTok -->
+          <article class="card video-card reveal">
+            <span class="video-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path d="M19.6 6.7a5.2 5.2 0 0 1-3.8-1.8A5.2 5.2 0 0 1 14.4 1h-3.5v13.9a2.7 2.7 0 0 1-2.7 2.6 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.3 0 .5 0 .8.1V8.7c-.3 0-.5-.1-.8-.1a6.2 6.2 0 0 0-6.2 6.2 6.2 6.2 0 0 0 6.2 6.2 6.2 6.2 0 0 0 6.2-6.2V8.6a8.9 8.9 0 0 0 5.2 1.7V6.7z"/>
+              </svg>
+            </span>
+            <h4>Filmy, którym się nie udało – Wojna o przetrwanie/Primitive war</h4>
+            <p class="card-subtitle">krótka forma</p>
+            <p>Przykładowy film w krótkiej formie na platformie TikTok.</p>
+            <a href="https://www.tiktok.com/@geekozaurr/video/7663244023326346518" target="_blank" rel="noopener">Zobacz na TikToku →</a>
+          </article>
+
+          <!-- Facebook Reel -->
+          <article class="card video-card reveal">
+            <span class="video-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+              </svg>
+            </span>
+            <h4>Najlepsze gry fabularne</h4>
+            <p class="card-subtitle">krótka forma</p>
+            <p>Przykładowy film w krótkiej formie na platformie Facebook.</p>
+            <a href="https://www.facebook.com/share/r/18rKYzf3Rm/" target="_blank" rel="noopener">Zobacz na Facebooku →</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ===== GRAFIKA RASTROWA 2D ===== -->
+      <div class="portfolio-group">
+        <h3 class="group-title">Grafika rastrowa 2D</h3>
+        <div class="grid">
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Miniaturki</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1-2UVOqfzkx_4Fcmi9nJUzuBEi-6f5BSX" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Zdjęcia do aukcji</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/12XN5YDhJe8dmRVjtdDY2oJRGMrwRoNSI" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ===== GRAFIKA WEKTOROWA 2D ===== -->
+      <div class="portfolio-group">
+        <h3 class="group-title">Grafika wektorowa 2D</h3>
+        <div class="grid">
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Banery</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1wJfSIKauyzabZV0cDm_fkFsjpodRqBW8" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Okleina samochodowa</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1hBOXfRdTz5GHChabJ0XLFO6KV_3TI5mA" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Tabliczki</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1YpsdDD1kNmbi0GXGVZQ7qdZWf2ZczNrW" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Różne</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1GEku2YBeqnQKp9yNxNlgiLQf-_r5G4Zl" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Realizacje</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1o4Yghzg03JZLuDgXW85pZFUaYQcuJouO" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ===== GRAFIKA 3D ===== -->
+      <div class="portfolio-group">
+        <h3 class="group-title">Grafika 3D</h3>
+        <div class="grid">
+
+          <article class="card drive-card reveal">
+            <span class="drive-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+            </span>
+            <h4>Modele 3D</h4>
+            <p class="card-subtitle">zbiór projektów</p>
+            <a href="https://drive.google.com/drive/folders/1dL-ekQTslg9Pb650c1AFySI7nckY87KQ" target="_blank" rel="noopener">Otwórz folder →</a>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== WYKSZTAŁCENIE ===== -->
+    <section id="education" class="education reveal">
+      <h2>Wykształcenie</h2>
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Technikum im. Noblistów Polskich w Starogardzie Gdańskim</h3>
+            <p class="edu-level">średnie · technik informatyk</p>
+            <p class="edu-extra">Kwalifikacje: EE.08, EE.09</p>
+          </div>
+          <p class="edu-date">09.2018 – 04.2022</p>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>ANS w Elblągu</h3>
+            <p class="edu-level">inżynier informatyki, w zakresie modelowania 3D w zastosowaniach medycznych, prototypowaniu i mediach interaktywnych</p>
+          </div>
+          <p class="edu-date">10.2022 – 12.2026</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== DOŚWIADCZENIE ZAWODOWE + PRAKTYKI ===== -->
+    <section id="work" class="work reveal">
+      <h2>Doświadczenie zawodowe</h2>
+
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M15 10l4.55-2.27A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"/>
+              <rect x="3" y="6" width="12" height="12" rx="2"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Przeuczenie</h3>
+            <p class="edu-level">Kanał YouTube i TikTok</p>
+            <p class="edu-extra">Montaż filmów — długa i krótka forma</p>
+          </div>
+          <p class="edu-date">09.2025 – 12.2025</p>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Pracownik ochrony fizycznej</h3>
+            <p class="edu-level">Seris Konsalnet</p>
+          </div>
+          <p class="edu-date">07.2021 – obecnie</p>
+        </article>
+
+      </div>
+
+      <!-- Praktyki -->
+      <h3 class="group-title" style="margin-top: 3.5rem;">Praktyki</h3>
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Reklama Fantazja</h3>
+            <p class="edu-level">
+              <a class="edu-link" href="https://reklama-fantazja.pl/" target="_blank" rel="noopener">reklama-fantazja.pl</a>
+            </p>
+            <p class="edu-extra">Grafika wektorowa i rastrowa w reklamie · druk 3D · montaż rolki reklamowej</p>
+          </div>
+          <p class="edu-date">07.2025 – 12.2025</p>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Zipnet</h3>
+            <p class="edu-level">
+              <a class="edu-link" href="https://zipnet.pl/" target="_blank" rel="noopener">zipnet.pl</a>
+            </p>
+            <p class="edu-extra">Serwisant komputerowy · praktyki z technikum (projekt unijny)</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Zipnet</h3>
+            <p class="edu-level">
+              <a class="edu-link" href="https://zipnet.pl/" target="_blank" rel="noopener">zipnet.pl</a>
+            </p>
+            <p class="edu-extra">Serwisant komputerowy · praktyki z technikum</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Artpol — Przedsiębiorstwo Produkcyjno-Handlowo-Usługowe Hurtownia Piotr Ukleja</h3>
+            <p class="edu-level">
+              <a class="edu-link" href="https://panoramafirm.pl/pomorskie,starogardzki,starogard_gda%C5%84ski,droga_owidzka,1/artpol_przedsiebiorstwo_produkcyjno_handlowo_uslugowe_hurtownia_piotr_ukleja-swzhk_kap.html" target="_blank" rel="noopener">panoramafirm.pl</a>
+            </p>
+            <p class="edu-extra">Wsparcie IT · praktyki z technikum (projekt unijny)</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== PRACE NAUKOWE ===== -->
+    <section id="research" class="research reveal">
+      <h2>Prace naukowe</h2>
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M9 13h6M9 17h4"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Parametryczne modelowanie 3D w programie Autodesk Fusion 360</h3>
+            <p class="edu-level">Praca inżynierska</p>
+            <p class="edu-extra">promotor: dr inż. Henryk Olszewski, prof. uczelni</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== KURSY ===== -->
+    <section id="courses" class="courses reveal">
+      <h2>Kursy</h2>
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Adobe Photoshop CC — kurs od początkującego do zawodowca</h3>
+            <p class="edu-level">eduj.pl</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Szybki montaż w Adobe Premiere Pro</h3>
+            <p class="edu-level">eduj.pl</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Kurs Adobe Premiere Pro CC (2020) — Podstawy</h3>
+            <p class="edu-level">eduj.pl</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Graphic Design — podstawy projektowania</h3>
+            <p class="edu-level">strefakursow.pl</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Parametric Modeling and Sketch Constraints in Fusion 360</h3>
+            <p class="edu-level">Coursera</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== UMIEJĘTNOŚCI ===== -->
+    <section id="skills" class="skills reveal">
+      <h2>Umiejętności</h2>
+      <div class="skills-grid">
+
+        <article class="skill-card">
+          <h3>Grafika</h3>
+          <ul class="skill-list">
+            <li>Rastrowa grafika 2D <span>(Adobe Photoshop)</span></li>
+            <li>Grafika wektorowa <span>(CorelDRAW)</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Modelowanie 3D</h3>
+          <ul class="skill-list">
+            <li>Modelowanie parametryczne <span>(Autodesk Fusion 360)</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Wideo</h3>
+          <ul class="skill-list">
+            <li>Montaż wideo <span>(Adobe Premiere Pro)</span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>IT</h3>
+          <ul class="skill-list">
+            <li>Diagnostyka komputerowa</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Kompetencje i uprawnienia</h3>
+          <ul class="skill-list">
+            <li>Umiejętność pracy w zespole</li>
+            <li>Prawo jazdy kat. B</li>
+            <li>Prawo jazdy kat. A</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== JĘZYKI ===== -->
+    <section id="languages" class="languages reveal">
+      <h2>Języki</h2>
+      <div class="edu-list">
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Polski</h3>
+            <p class="edu-level">poziom ojczysty</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="edu-main">
+            <h3>Angielski</h3>
+            <p class="edu-level">poziom średni</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="interests" class="interests reveal">
+      <h2>Zainteresowania</h2>
+      <p class="interests-intro">
+        W czasie prywatnym poświęcam czas na swoje zainteresowania:
+      </p>
+      <ul class="pills">
+        <li>Grafika komputerowa</li>
+        <li>Informatyka</li>
+        <li>Druk 3D FDM</li>
+        <li>Modelowanie 3D</li>
+        <li>Montaż video</li>
+        <li>Tworzenie animacji</li>
+        <li>Prowadzenie kanałów na YouTube, TikToku, Instagramie i Facebooku</li>
+        <li>Motoryzacja</li>
+        <li>Popkultura</li>
+        <li>Trening siłowy</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <h2>Kontakt</h2>
+      <p>E-mail: <a href="mailto:blazej.grzywacz321@gmail.com">blazej.grzywacz321@gmail.com</a></p>
+      <p>Telefon: <a href="tel:+48724265230">724 265 230</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Błażej Grzywacz</p>
+  </footer>
+
+  <script>
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Animacja fade-in sekcji
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // Przełącznik motywu — powolne, płynne przejście kolorów
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+
+      var switchTimeout = null;
+      var CLEANUP_MS = 1400;
+
+      btn.addEventListener('click', function () {
+        var current = root.getAttribute('data-theme') || 'dark';
+        var next = current === 'dark' ? 'light' : 'dark';
+
+        if (switchTimeout) {
+          clearTimeout(switchTimeout);
+          switchTimeout = null;
+        }
+
+        root.classList.add('theme-switching');
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+
+        switchTimeout = window.setTimeout(function () {
+          root.classList.remove('theme-switching');
+          switchTimeout = null;
+        }, CLEANUP_MS);
+      });
+    })();
+  </script>
+
+</body>
+</html>
