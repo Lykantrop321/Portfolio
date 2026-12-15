@@ -408,7 +408,10 @@ h2 {
 .card.video-card { padding-top: 1.25rem; }
 .card.drive-card { padding-top: 1.25rem; }
 
-/* Overlay „Kliknij, aby zobaczyć" — tylko na urządzeniach z hoverem */
+/* Overlay „Kliknij, aby zobaczyć" — tylko na urządzeniach z hoverem.
+   pointer-events: none nie jest tu krytyczne, bo link ma swój własny
+   ::before rozciągnięty na całą kartę (patrz niżej), więc klik w overlay
+   i tak trafia w link. Zostawiamy dla pewności. */
 @media (hover: hover) {
   .card::after {
     content: 'Kliknij, aby zobaczyć →';
@@ -502,6 +505,16 @@ h2 {
   font-size: .9rem;
   color: var(--fg);
   margin-top: auto;
+  position: static; /* ::before pozycjonuje się względem .card (position: relative) */
+}
+/* Cała karta klikalna: ::before linku rozciąga jego obszar na całą kartę.
+   Dzięki temu kliknięcie w dowolne miejsce karty (także w obszar overlay'a)
+   trafia natywnie w <a> — bez JS. */
+.card > a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 .card > a:hover { color: var(--accent); }
 
