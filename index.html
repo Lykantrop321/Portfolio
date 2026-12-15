@@ -26,7 +26,9 @@
 <body>
 
   <header class="site-header">
-    <div class="header-left">
+    <a href="#top" class="logo">Błażej Grzywacz</a>
+
+    <div class="header-right">
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Przełącz motyw">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -36,9 +38,15 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a href="#top" class="logo">Błażej Grzywacz</a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
-    <nav>
+
+    <nav id="site-nav" class="site-nav" aria-label="Menu główne">
       <a href="#about">O mnie</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#education">Wykształcenie</a>
@@ -163,7 +171,10 @@
             </span>
             <h4>Miniaturki</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1-2UVOqfzkx_4Fcmi9nJUzuBEi-6f5BSX" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1-2UVOqfzkx_4Fcmi9nJUzuBEi-6f5BSX" data-folder-name="Miniaturki">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1-2UVOqfzkx_4Fcmi9nJUzuBEi-6f5BSX" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
           <article class="card drive-card reveal">
@@ -174,7 +185,10 @@
             </span>
             <h4>Zdjęcia do aukcji</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/12XN5YDhJe8dmRVjtdDY2oJRGMrwRoNSI" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="12XN5YDhJe8dmRVjtdDY2oJRGMrwRoNSI" data-folder-name="Zdjęcia do aukcji">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/12XN5YDhJe8dmRVjtdDY2oJRGMrwRoNSI" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
         </div>
@@ -193,7 +207,10 @@
             </span>
             <h4>Banery</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1wJfSIKauyzabZV0cDm_fkFsjpodRqBW8" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1wJfSIKauyzabZV0cDm_fkFsjpodRqBW8" data-folder-name="Banery">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1wJfSIKauyzabZV0cDm_fkFsjpodRqBW8" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
           <article class="card drive-card reveal">
@@ -204,7 +221,10 @@
             </span>
             <h4>Okleina samochodowa</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1hBOXfRdTz5GHChabJ0XLFO6KV_3TI5mA" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1hBOXfRdTz5GHChabJ0XLFO6KV_3TI5mA" data-folder-name="Okleina samochodowa">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1hBOXfRdTz5GHChabJ0XLFO6KV_3TI5mA" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
           <article class="card drive-card reveal">
@@ -215,7 +235,10 @@
             </span>
             <h4>Tabliczki</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1YpsdDD1kNmbi0GXGVZQ7qdZWf2ZczNrW" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1YpsdDD1kNmbi0GXGVZQ7qdZWf2ZczNrW" data-folder-name="Tabliczki">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1YpsdDD1kNmbi0GXGVZQ7qdZWf2ZczNrW" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
           <article class="card drive-card reveal">
@@ -226,7 +249,10 @@
             </span>
             <h4>Różne</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1GEku2YBeqnQKp9yNxNlgiLQf-_r5G4Zl" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1GEku2YBeqnQKp9yNxNlgiLQf-_r5G4Zl" data-folder-name="Różne">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1GEku2YBeqnQKp9yNxNlgiLQf-_r5G4Zl" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
           <article class="card drive-card reveal">
@@ -237,7 +263,10 @@
             </span>
             <h4>Realizacje</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1o4Yghzg03JZLuDgXW85pZFUaYQcuJouO" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1o4Yghzg03JZLuDgXW85pZFUaYQcuJouO" data-folder-name="Realizacje">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1o4Yghzg03JZLuDgXW85pZFUaYQcuJouO" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
         </div>
@@ -256,7 +285,10 @@
             </span>
             <h4>Modele 3D</h4>
             <p class="card-subtitle">zbiór projektów</p>
-            <a href="https://drive.google.com/drive/folders/1dL-ekQTslg9Pb650c1AFySI7nckY87KQ" target="_blank" rel="noopener">Otwórz folder →</a>
+            <div class="card-actions">
+              <button type="button" class="preview-btn" data-folder-id="1dL-ekQTslg9Pb650c1AFySI7nckY87KQ" data-folder-name="Modele 3D">Podgląd</button>
+              <a href="https://drive.google.com/drive/folders/1dL-ekQTslg9Pb650c1AFySI7nckY87KQ" target="_blank" rel="noopener">Otwórz folder →</a>
+            </div>
           </article>
 
         </div>
@@ -335,12 +367,6 @@
           <p class="edu-date">07.2021 – obecnie</p>
         </article>
 
-      </div>
-
-      <!-- Praktyki -->
-      <h3 class="group-title" style="margin-top: 3.5rem;">Praktyki</h3>
-      <div class="edu-list">
-
         <article class="edu-item">
           <div class="edu-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
@@ -349,7 +375,7 @@
             </svg>
           </div>
           <div class="edu-main">
-            <h3>Reklama Fantazja</h3>
+            <h3>Reklama Fantazja <span class="practice-tag">Praktyki</span></h3>
             <p class="edu-level">
               <a class="edu-link" href="https://reklama-fantazja.pl/" target="_blank" rel="noopener">reklama-fantazja.pl</a>
             </p>
@@ -366,7 +392,7 @@
             </svg>
           </div>
           <div class="edu-main">
-            <h3>Zipnet</h3>
+            <h3>Zipnet <span class="practice-tag">Praktyki</span></h3>
             <p class="edu-level">
               <a class="edu-link" href="https://zipnet.pl/" target="_blank" rel="noopener">zipnet.pl</a>
             </p>
@@ -382,7 +408,7 @@
             </svg>
           </div>
           <div class="edu-main">
-            <h3>Zipnet</h3>
+            <h3>Zipnet <span class="practice-tag">Praktyki</span></h3>
             <p class="edu-level">
               <a class="edu-link" href="https://zipnet.pl/" target="_blank" rel="noopener">zipnet.pl</a>
             </p>
@@ -398,7 +424,7 @@
             </svg>
           </div>
           <div class="edu-main">
-            <h3>Artpol — Przedsiębiorstwo Produkcyjno-Handlowo-Usługowe Hurtownia Piotr Ukleja</h3>
+            <h3>Artpol — Przedsiębiorstwo Produkcyjno-Handlowo-Usługowe Hurtownia Piotr Ukleja <span class="practice-tag">Praktyki</span></h3>
             <p class="edu-level">
               <a class="edu-link" href="https://panoramafirm.pl/pomorskie,starogardzki,starogard_gda%C5%84ski,droga_owidzka,1/artpol_przedsiebiorstwo_produkcyjno_handlowo_uslugowe_hurtownia_piotr_ukleja-swzhk_kap.html" target="_blank" rel="noopener">panoramafirm.pl</a>
             </p>
@@ -618,6 +644,20 @@
     <p>© 2026 Błażej Grzywacz</p>
   </footer>
 
+  <!-- ===== MODAL GALERII (Google Drive embedded view) ===== -->
+  <div id="gallery-modal" class="gallery-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+    <div class="gallery-modal-backdrop"></div>
+    <div class="gallery-modal-content">
+      <div class="gallery-modal-header">
+        <h3 id="gallery-modal-title">Galeria</h3>
+        <button type="button" class="gallery-modal-close" aria-label="Zamknij podgląd" title="Zamknij">×</button>
+      </div>
+      <div class="gallery-modal-body">
+        <iframe id="gallery-modal-iframe" src="about:blank" title="Podgląd folderu Google Drive" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     window.scrollTo({ top: 0, behavior: 'instant' });
 
@@ -665,6 +705,88 @@
           root.classList.remove('theme-switching');
           switchTimeout = null;
         }, CLEANUP_MS);
+      });
+    })();
+
+    // Hamburger menu
+    (function () {
+      var nav = document.getElementById('site-nav');
+      var btn = document.getElementById('nav-toggle');
+      if (!nav || !btn) return;
+
+      function closeMenu() {
+        nav.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Otwórz menu');
+      }
+
+      function openMenu() {
+        nav.classList.add('open');
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Zamknij menu');
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!nav.classList.contains('open')) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        closeMenu();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
+    // Galeria: modal z podglądem folderu Google Drive
+    (function () {
+      var modal = document.getElementById('gallery-modal');
+      var iframe = document.getElementById('gallery-modal-iframe');
+      var title = document.getElementById('gallery-modal-title');
+      var closeBtn = modal.querySelector('.gallery-modal-close');
+      var backdrop = modal.querySelector('.gallery-modal-backdrop');
+      if (!modal || !iframe) return;
+
+      function openModal(folderId, folderName) {
+        title.textContent = folderName || 'Galeria';
+        iframe.src = 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(folderId) + '#grid';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        window.setTimeout(function () {
+          if (!modal.classList.contains('open')) iframe.src = 'about:blank';
+        }, 400);
+      }
+
+      document.querySelectorAll('.preview-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-folder-id'), btn.getAttribute('data-folder-name'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
       });
     })();
   </script>
