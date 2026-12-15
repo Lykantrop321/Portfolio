@@ -12,7 +12,6 @@
   --shadow: none;
 }
 
-/* Jasny — kremowy (pergamin) + ciepły atrament */
 [data-theme="light"] {
   --bg: #f4eee2;
   --fg: #1f1b16;
@@ -39,9 +38,12 @@ body {
               color 1.2s cubic-bezier(.4, 0, .2, 1);
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 a { color: inherit; text-decoration: none; }
 
-/* Podstawowe wolne przejścia dla elementów zmieniających kolory z motywem */
 .site-header,
 .edu-item,
 .card,
@@ -51,6 +53,8 @@ a { color: inherit; text-decoration: none; }
 .video-badge,
 .drive-badge,
 .theme-toggle,
+.nav-toggle,
+.site-nav,
 footer,
 h1, h2, h3, h4, p, li, a, span {
   transition: background-color 1.2s cubic-bezier(.4, 0, .2, 1),
@@ -63,23 +67,15 @@ h1, h2, h3, h4, p, li, a, span {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: .5rem 1rem;
   padding: 1rem 2rem;
   background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: nowrap;
 }
 .logo {
   font-weight: 700;
@@ -87,15 +83,97 @@ h1, h2, h3, h4, p, li, a, span {
   white-space: nowrap;
 }
 
-.site-header nav {
+.header-right {
   display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.25rem;
+  align-items: center;
+  gap: .75rem;
+  margin-left: auto;
 }
-.site-header nav a { color: var(--muted); transition: color .2s; }
-.site-header nav a:hover { color: var(--fg); }
 
-/* --- Przycisk zmiany motywu (lewy górny róg, obok logo) --- */
+/* --- Menu rozwijane (hamburger) --- */
+.site-nav {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 2rem;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 230px;
+  padding: .75rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease,
+              background-color 1.2s cubic-bezier(.4, 0, .2, 1),
+              border-color 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+.site-nav.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.site-nav a {
+  color: var(--muted);
+  padding: .4rem .5rem;
+  border-radius: 6px;
+  transition: color .2s ease, background-color .2s ease;
+}
+.site-nav a:hover {
+  color: var(--fg);
+  background: var(--badge-bg);
+}
+
+/* --- Hamburger --- */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, border-color .25s ease, color .25s ease,
+              background-color 1.2s cubic-bezier(.4, 0, .2, 1),
+              box-shadow 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+.nav-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.06);
+}
+.nav-toggle:active {
+  transform: scale(0.96);
+}
+.hamburger-line {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.nav-toggle.open .hamburger-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-toggle.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open .hamburger-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- Przycisk motywu (prawy górny róg) --- */
 .theme-toggle {
   position: relative;
   display: inline-flex;
@@ -145,12 +223,11 @@ h1, h2, h3, h4, p, li, a, span {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
-
 html.theme-switching .theme-toggle {
   box-shadow: 0 0 0 4px var(--badge-bg);
 }
 
-/* ====== W TRAKCIE ZMIANY MOTYWU: wszystko płynie wolno ====== */
+/* Wolne przejścia w trakcie zmiany motywu */
 html.theme-switching *,
 html.theme-switching {
   transition: background-color 1.2s cubic-bezier(.4, 0, .2, 1),
@@ -170,7 +247,6 @@ section {
   scroll-margin-top: 5rem;
 }
 
-/* --- Hero (bez zbędnej przerwy) --- */
 .hero {
   padding: 3.5rem 0 0;
   display: flex;
@@ -188,17 +264,15 @@ section {
   margin-top: 1rem;
 }
 
-/* --- Nagłówki sekcji --- */
 h2 {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   margin-bottom: 2rem;
   letter-spacing: -0.01em;
 }
 
-/* --- About --- */
 .about p { color: var(--muted); max-width: 65ch; }
 
-/* --- Wykształcenie / Doświadczenie / Prace naukowe / Kursy / Języki --- */
+/* --- Edu listy --- */
 .edu-list {
   display: flex;
   flex-direction: column;
@@ -274,7 +348,25 @@ h2 {
   flex-shrink: 0;
 }
 
-/* --- Portfolio: podsekcje --- */
+/* Etykieta „Praktyki" */
+.practice-tag {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1rem .45rem;
+  font-size: .68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+  background: var(--badge-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+/* --- Portfolio --- */
 .portfolio-group {
   margin-bottom: 3.5rem;
 }
@@ -292,14 +384,12 @@ h2 {
   border-bottom: 1px solid var(--border);
 }
 
-/* --- Portfolio grid --- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
 }
 
-/* Karty — wspólne */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -317,32 +407,10 @@ h2 {
   border-color: var(--accent);
 }
 
-/* ===== Karty wideo — bez miniaturek, jednolite ===== */
-.card.video-card {
-  padding-top: 1.25rem;
-}
-.video-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 0 1rem;
-  border-radius: 10px;
-  background: var(--badge-bg);
-  color: var(--accent);
-  flex-shrink: 0;
-}
-.video-badge svg {
-  width: 22px;
-  height: 22px;
-  display: block;
-}
+.card.video-card { padding-top: 1.25rem; }
+.card.drive-card { padding-top: 1.25rem; }
 
-/* ===== Karty Google Drive — bez miniaturek, z ikoną folderu ===== */
-.card.drive-card {
-  padding-top: 1.25rem;
-}
+.video-badge,
 .drive-badge {
   display: inline-flex;
   align-items: center;
@@ -355,13 +423,13 @@ h2 {
   color: var(--accent);
   flex-shrink: 0;
 }
+.video-badge svg,
 .drive-badge svg {
   width: 22px;
   height: 22px;
   display: block;
 }
 
-/* Wspólna typografia kart */
 .card h4 {
   margin: .75rem 1rem 0;
   font-size: 1.05rem;
@@ -388,6 +456,47 @@ h2 {
   margin-top: auto;
 }
 .card > a:hover { color: var(--accent); }
+
+/* Akcje w kartach Drive (przyciski „Podgląd" + „Otwórz folder") */
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: .75rem 1rem 1rem;
+  margin-top: auto;
+}
+.card-actions > a {
+  font-size: .9rem;
+  color: var(--fg);
+  transition: color .2s;
+}
+.card-actions > a:hover { color: var(--accent); }
+
+.preview-btn {
+  padding: .35rem .85rem;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--badge-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+.preview-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--card);
+}
+.preview-btn:active {
+  transform: scale(0.97);
+}
+.preview-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* --- Umiejętności --- */
 .skills-grid {
@@ -465,17 +574,9 @@ h2 {
 }
 
 /* --- Kontakt --- */
-.contact p {
-  margin-bottom: .5rem;
-  color: var(--muted);
-}
-.contact a {
-  color: var(--accent);
-  transition: opacity .2s;
-}
-.contact a:hover {
-  opacity: .75;
-}
+.contact p { margin-bottom: .5rem; color: var(--muted); }
+.contact a { color: var(--accent); transition: opacity .2s; }
+.contact a:hover { opacity: .75; }
 
 /* --- Footer --- */
 footer {
@@ -486,7 +587,7 @@ footer {
   font-size: .85rem;
 }
 
-/* --- Animacja: sekcje (fade + slide) --- */
+/* --- Animacja sekcji --- */
 html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -498,7 +599,7 @@ html.js .reveal.visible {
   transform: none;
 }
 
-/* --- Animacja: kafelki portfolio (powiększanie + fade + stagger) --- */
+/* --- Animacja kafelków portfolio --- */
 html.js .card.reveal {
   opacity: 0;
   transform: none;
@@ -527,6 +628,97 @@ html.js .card.reveal.visible:hover {
   border-color: var(--accent);
 }
 
+/* ===== MODAL GALERII ===== */
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+.gallery-modal.open {
+  display: block;
+}
+.gallery-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  animation: modalFadeIn .3s ease both;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.gallery-modal-content {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 92vw);
+  height: min(86vh, 860px);
+  margin: 4vh auto 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  animation: modalSlideIn .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gallery-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.gallery-modal-header h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--fg);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.gallery-modal-close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+  flex-shrink: 0;
+}
+.gallery-modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--badge-bg);
+}
+.gallery-modal-body {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+.gallery-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js .reveal {
@@ -537,11 +729,17 @@ html.js .card.reveal.visible:hover {
   html.js .card.reveal.visible {
     animation: none;
   }
-  .theme-toggle svg {
+  .theme-toggle svg,
+  .hamburger-line,
+  .site-nav,
+  .gallery-modal-backdrop,
+  .gallery-modal-content {
     transition: none;
+    animation: none;
   }
   body, .site-header, .edu-item, .card, .skill-card, .pills li,
-  .edu-icon, .video-badge, .drive-badge, .theme-toggle, footer,
+  .edu-icon, .video-badge, .drive-badge, .theme-toggle, .nav-toggle,
+  .site-nav, footer,
   h1, h2, h3, h4, p, li, a, span {
     transition: none;
   }
@@ -550,10 +748,16 @@ html.js .card.reveal.visible:hover {
 /* --- Mobile --- */
 @media (max-width: 640px) {
   .site-header { padding: 0.75rem 1rem; }
-  .header-left { gap: .75rem; }
+  .header-right { gap: .5rem; }
   .theme-toggle { width: 36px; height: 36px; }
   .theme-toggle svg { width: 18px; height: 18px; }
-  .site-header nav { gap: .5rem 1rem; font-size: .9rem; }
+  .nav-toggle { width: 36px; height: 36px; }
+  .hamburger-line { width: 16px; }
+  .site-nav {
+    right: 1rem;
+    left: 1rem;
+    min-width: auto;
+  }
   section { padding: 3.5rem 0; }
   .hero { padding-top: 2rem; }
   .edu-item {
@@ -565,4 +769,14 @@ html.js .card.reveal.visible:hover {
     width: 100%;
     padding-left: 60px;
   }
+  /* Modal pełnoekranowy na telefonie */
+  .gallery-modal-content {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+  }
+  .gallery-modal-header { padding: .75rem 1rem; }
+  .gallery-modal-close { width: 32px; height: 32px; font-size: 1.3rem; }
 }
