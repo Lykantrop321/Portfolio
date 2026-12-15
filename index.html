@@ -807,7 +807,7 @@
       });
     })();
 
-    // Kliknięcie w dowolnym miejscu karty otwiera link z karty
+    // Fallback: kliknięcie w dowolnym miejscu karty otwiera link z karty
     (function () {
       document.querySelectorAll('.card').forEach(function (card) {
         card.addEventListener('click', function (e) {
