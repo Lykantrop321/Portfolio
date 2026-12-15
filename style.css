@@ -260,6 +260,16 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+/* --- Wstęp pod Portfolio --- */
+.portfolio-intro {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 65ch;
+  margin-top: -1.25rem;
+  margin-bottom: 3rem;
+}
+
 .about p { color: var(--muted); max-width: 65ch; }
 
 /* --- Edu listy --- */
@@ -388,6 +398,8 @@ h2 {
               box-shadow 1.2s cubic-bezier(.4, 0, .2, 1);
   display: flex;
   flex-direction: column;
+  position: relative;
+  cursor: pointer;
 }
 .card:hover {
   transform: translateY(-4px) scale(1.02);
@@ -395,6 +407,37 @@ h2 {
 }
 .card.video-card { padding-top: 1.25rem; }
 .card.drive-card { padding-top: 1.25rem; }
+
+/* Overlay „Kliknij, aby zobaczyć" — tylko na urządzeniach z hoverem */
+@media (hover: hover) {
+  .card::after {
+    content: 'Kliknij, aby zobaczyć →';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .card:hover::after {
+    opacity: 1;
+  }
+}
 
 /* Miniaturki wideo — wspólny format 16:9 */
 .card.video-card .video-thumb {
@@ -565,7 +608,7 @@ html.js .reveal.visible {
   transform: none;
 }
 
-/* ===== Animacja kafelków portfolio (powiększanie + stagger) ===== */
+/* ===== Animacja kafelków portfolio ===== */
 html.js .card.reveal {
   opacity: 0;
   transform: none;
@@ -594,7 +637,7 @@ html.js .card.reveal.visible:hover {
   border-color: var(--accent);
 }
 
-/* ===== Animacja „powiększania" pigułek w Zainteresowaniach ===== */
+/* ===== Animacja pigułek w Zainteresowaniach ===== */
 html.js .interests.reveal.visible .pills li {
   animation: pillGrow .55s cubic-bezier(.22, 1, .36, 1) backwards;
 }
@@ -613,116 +656,6 @@ html.js .interests.reveal.visible .pills li:nth-child(8) { animation-delay: .42s
 html.js .interests.reveal.visible .pills li:nth-child(9) { animation-delay: .48s; }
 html.js .interests.reveal.visible .pills li:nth-child(10) { animation-delay: .54s; }
 
-/*
-============================================
-ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
-============================================
-.dino {
-  position: fixed;
-  right: 1.5rem;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  width: 165px;
-  z-index: 15;
-  pointer-events: none;
-  transform-origin: center bottom;
-  animation: dinoBreathe 5.5s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
-  transition: filter .5s ease;
-}
-.dino-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.dino-body { fill: var(--accent); }
-.dino-tail-shaft { fill: var(--accent); }
-.dino-osteoderm { fill: var(--dino-dark); }
-.dino-claw { fill: var(--dino-dark); }
-.dino-belly-shade { fill: #000; fill-opacity: 0.17; }
-.dino-back-light { fill: #fff; fill-opacity: 0.14; }
-.dino-highlight-shape { fill: #fff; fill-opacity: 0.2; }
-.dino-eye-white { fill: #fbf8f1; }
-.dino-pupil { fill: #1b1b1f; }
-.dino-hl { fill: #ffffff; opacity: 0.9; }
-.dino-eyelid { stroke: var(--dino-dark); stroke-width: 1.5; opacity: 0.5; }
-.dino-nostril { fill: rgba(0, 0, 0, 0.4); }
-.dino-mouth { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1.2; stroke-linecap: round; }
-.dino-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform .12s ease;
-}
-.dino.blink .dino-eyes { transform: scaleY(0.08); }
-.dino-eyes-closed { display: none; }
-.dino-tail {
-  transform-box: fill-box;
-  transform-origin: 172px 96px;
-  animation: dinoTailWag 4s ease-in-out infinite;
-}
-@keyframes dinoTailWag {
-  0%, 100% { transform: rotate(-3.5deg); }
-  50%      { transform: rotate(4deg); }
-}
-.dino-head {
-  transform-box: fill-box;
-  transform-origin: 70px 96px;
-  transition: transform .8s cubic-bezier(.4, 0, .2, 1);
-}
-.dino-prop {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity .6s cubic-bezier(.4, 0, .2, 1),
-              transform .6s cubic-bezier(.4, 0, .2, 1);
-}
-.dino[data-state="mic"]      .dino-prop-mic,
-.dino[data-state="brush"]    .dino-prop-brush,
-.dino[data-state="cap"]      .dino-prop-cap,
-.dino[data-state="hat"]      .dino-prop-hat,
-.dino[data-state="book"]     .dino-prop-book,
-.dino[data-state="gear"]     .dino-prop-gear,
-.dino[data-state="speech"]   .dino-prop-speech,
-.dino[data-state="envelope"] .dino-prop-envelope,
-.dino[data-state="sleep"]    .dino-prop-sleep {
-  opacity: 1;
-  transform: translateY(0);
-}
-.dino[data-state="mic"] .dino-head {
-  animation: dinoTalk .8s ease-in-out infinite;
-}
-@keyframes dinoTalk {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-1.5px); }
-}
-.dino[data-state="sleep"] .dino-eyes { display: none; }
-.dino[data-state="sleep"] .dino-eyes-closed { display: block; }
-.dino[data-state="sleep"] .dino-head { transform: translateY(3px); }
-.dino[data-state="sleep"] {
-  animation-duration: 7s;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15));
-}
-.dino[data-state="sleep"] .dino-tail { animation-duration: 6s; }
-.dino-zzz {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  fill: var(--accent);
-  opacity: 0;
-}
-.dino[data-state="sleep"] .dino-zzz-1 { animation: zzzFloat 2.8s ease-in-out infinite; }
-.dino[data-state="sleep"] .dino-zzz-2 { animation: zzzFloat 2.8s ease-in-out infinite .5s; }
-.dino[data-state="sleep"] .dino-zzz-3 { animation: zzzFloat 2.8s ease-in-out infinite 1s; }
-@keyframes zzzFloat {
-  0%   { opacity: 0; transform: translate(0, 4px); }
-  25%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(6px, -16px); }
-}
-@keyframes dinoBreathe {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-1.5px); }
-}
-*/
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js .reveal {
@@ -732,11 +665,10 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   }
   html.js .card.reveal.visible { animation: none; }
   html.js .interests.reveal.visible .pills li { animation: none; }
+  .card::after { transition: none; }
   .theme-toggle svg,
   .hamburger-line,
-  .site-nav
-  /* .dino, .dino-eyes, .dino-tail, .dino-head, .dino-zzz, .dino-prop */
-  {
+  .site-nav {
     transition: none;
     animation: none;
   }
@@ -763,6 +695,11 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   }
   section { padding: 3.5rem 0; }
   .hero { padding-top: 2rem; }
+  .portfolio-intro {
+    margin-top: -0.75rem;
+    margin-bottom: 2.25rem;
+    font-size: .95rem;
+  }
   .edu-item {
     flex-wrap: wrap;
     align-items: flex-start;
@@ -772,5 +709,4 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
     width: 100%;
     padding-left: 60px;
   }
-  /* .dino { width: 110px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); } */
 }
