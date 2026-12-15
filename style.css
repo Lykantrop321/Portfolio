@@ -1,4 +1,4 @@
-/* ====== MOTYWY (ciemny = domyślny, jasny = kremowy) ====== */
+/* ====== MOTYWY ====== */
 :root,
 [data-theme="dark"] {
   --bg: #0e0e10;
@@ -10,6 +10,8 @@
   --header-bg: rgba(14, 14, 16, 0.85);
   --badge-bg: rgba(255, 92, 57, 0.14);
   --shadow: none;
+  --dino-dark: #c43c1c;
+  --dino-light: #ff7a5a;
 }
 
 [data-theme="light"] {
@@ -22,6 +24,8 @@
   --header-bg: rgba(244, 238, 226, 0.88);
   --badge-bg: rgba(217, 82, 43, 0.12);
   --shadow: 0 6px 20px rgba(60, 40, 20, 0.06);
+  --dino-dark: #9e3318;
+  --dino-light: #e8734d;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,10 +40,6 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 1.2s cubic-bezier(.4, 0, .2, 1),
               color 1.2s cubic-bezier(.4, 0, .2, 1);
-}
-
-body.modal-open {
-  overflow: hidden;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -90,7 +90,6 @@ h1, h2, h3, h4, p, li, a, span {
   margin-left: auto;
 }
 
-/* --- Menu rozwijane (hamburger) --- */
 .site-nav {
   position: absolute;
   top: calc(100% + .5rem);
@@ -128,7 +127,6 @@ h1, h2, h3, h4, p, li, a, span {
   background: var(--badge-bg);
 }
 
-/* --- Hamburger --- */
 .nav-toggle {
   display: inline-flex;
   flex-direction: column;
@@ -153,9 +151,7 @@ h1, h2, h3, h4, p, li, a, span {
   color: var(--accent);
   transform: scale(1.06);
 }
-.nav-toggle:active {
-  transform: scale(0.96);
-}
+.nav-toggle:active { transform: scale(0.96); }
 .hamburger-line {
   width: 18px;
   height: 2px;
@@ -166,14 +162,11 @@ h1, h2, h3, h4, p, li, a, span {
 .nav-toggle.open .hamburger-line:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
 }
-.nav-toggle.open .hamburger-line:nth-child(2) {
-  opacity: 0;
-}
+.nav-toggle.open .hamburger-line:nth-child(2) { opacity: 0; }
 .nav-toggle.open .hamburger-line:nth-child(3) {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* --- Przycisk motywu (prawy górny róg) --- */
 .theme-toggle {
   position: relative;
   display: inline-flex;
@@ -198,9 +191,7 @@ h1, h2, h3, h4, p, li, a, span {
   color: var(--accent);
   transform: scale(1.06);
 }
-.theme-toggle:active {
-  transform: scale(0.96);
-}
+.theme-toggle:active { transform: scale(0.96); }
 .theme-toggle svg {
   position: absolute;
   width: 20px;
@@ -227,7 +218,6 @@ html.theme-switching .theme-toggle {
   box-shadow: 0 0 0 4px var(--badge-bg);
 }
 
-/* Wolne przejścia w trakcie zmiany motywu */
 html.theme-switching *,
 html.theme-switching {
   transition: background-color 1.2s cubic-bezier(.4, 0, .2, 1),
@@ -272,7 +262,6 @@ h2 {
 
 .about p { color: var(--muted); max-width: 65ch; }
 
-/* --- Edu listy --- */
 .edu-list {
   display: flex;
   flex-direction: column;
@@ -333,9 +322,7 @@ h2 {
   text-underline-offset: 2px;
   transition: opacity .2s;
 }
-.edu-link:hover {
-  opacity: .75;
-}
+.edu-link:hover { opacity: .75; }
 .edu-extra {
   color: var(--muted);
   font-size: .82rem;
@@ -348,7 +335,6 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Etykieta „Praktyki" */
 .practice-tag {
   display: inline-block;
   margin-left: .5rem;
@@ -366,13 +352,8 @@ h2 {
   font-style: normal;
 }
 
-/* --- Portfolio --- */
-.portfolio-group {
-  margin-bottom: 3.5rem;
-}
-.portfolio-group:last-child {
-  margin-bottom: 0;
-}
+.portfolio-group { margin-bottom: 3.5rem; }
+.portfolio-group:last-child { margin-bottom: 0; }
 .group-title {
   font-size: 1.1rem;
   font-weight: 500;
@@ -406,9 +387,27 @@ h2 {
   transform: translateY(-4px) scale(1.02);
   border-color: var(--accent);
 }
-
 .card.video-card { padding-top: 1.25rem; }
 .card.drive-card { padding-top: 1.25rem; }
+
+/* Miniaturki wideo — wspólny format 16:9 */
+.card.video-card .video-thumb {
+  margin: 0 1rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--badge-bg);
+}
+.card.video-card .video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease, opacity .35s ease;
+}
+.card.video-card:hover .video-thumb img {
+  transform: scale(1.04);
+}
 
 .video-badge,
 .drive-badge {
@@ -417,7 +416,7 @@ h2 {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin: 0 1rem;
+  margin: .85rem 1rem 0;
   border-radius: 10px;
   background: var(--badge-bg);
   color: var(--accent);
@@ -457,48 +456,6 @@ h2 {
 }
 .card > a:hover { color: var(--accent); }
 
-/* Akcje w kartach Drive (przyciski „Podgląd" + „Otwórz folder") */
-.card-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .5rem .75rem;
-  margin: .75rem 1rem 1rem;
-  margin-top: auto;
-}
-.card-actions > a {
-  font-size: .9rem;
-  color: var(--fg);
-  transition: color .2s;
-}
-.card-actions > a:hover { color: var(--accent); }
-
-.preview-btn {
-  padding: .35rem .85rem;
-  font-family: inherit;
-  font-size: .85rem;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--badge-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
-}
-.preview-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--card);
-}
-.preview-btn:active {
-  transform: scale(0.97);
-}
-.preview-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* --- Umiejętności --- */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -544,7 +501,6 @@ h2 {
   font-size: .82rem;
 }
 
-/* --- Zainteresowania --- */
 .interests-intro {
   color: var(--muted);
   max-width: 65ch;
@@ -573,12 +529,10 @@ h2 {
   color: var(--accent);
 }
 
-/* --- Kontakt --- */
 .contact p { margin-bottom: .5rem; color: var(--muted); }
 .contact a { color: var(--accent); transition: opacity .2s; }
 .contact a:hover { opacity: .75; }
 
-/* --- Footer --- */
 footer {
   text-align: center;
   padding: 2rem;
@@ -587,7 +541,6 @@ footer {
   font-size: .85rem;
 }
 
-/* --- Animacja sekcji --- */
 html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -599,7 +552,6 @@ html.js .reveal.visible {
   transform: none;
 }
 
-/* --- Animacja kafelków portfolio --- */
 html.js .card.reveal {
   opacity: 0;
   transform: none;
@@ -628,96 +580,127 @@ html.js .card.reveal.visible:hover {
   border-color: var(--accent);
 }
 
-/* ===== MODAL GALERII ===== */
-.gallery-modal {
+/*
+============================================
+ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
+============================================
+.dino {
   position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
+  right: 1.5rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  width: 165px;
+  z-index: 15;
+  pointer-events: none;
+  transform-origin: center bottom;
+  animation: dinoBreathe 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
+  transition: filter .5s ease;
 }
-.gallery-modal.open {
-  display: block;
-}
-.gallery-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  animation: modalFadeIn .3s ease both;
-}
-@keyframes modalFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.gallery-modal-content {
-  position: relative;
-  z-index: 1;
-  width: min(1200px, 92vw);
-  height: min(86vh, 860px);
-  margin: 4vh auto 0;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-  animation: modalSlideIn .38s cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes modalSlideIn {
-  from { opacity: 0; transform: translateY(24px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-.gallery-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: .9rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.gallery-modal-header h3 {
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--fg);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.gallery-modal-close {
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--fg);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
-  flex-shrink: 0;
-}
-.gallery-modal-close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--badge-bg);
-}
-.gallery-modal-body {
-  flex: 1;
-  position: relative;
-  background: #ffffff;
-  overflow: hidden;
-}
-.gallery-modal-body iframe {
+.dino-svg {
   width: 100%;
-  height: 100%;
-  border: 0;
+  height: auto;
   display: block;
+  overflow: visible;
 }
+
+.dino-body { fill: var(--accent); }
+.dino-tail-shaft { fill: var(--accent); }
+.dino-osteoderm { fill: var(--dino-dark); }
+.dino-claw { fill: var(--dino-dark); }
+.dino-belly-shade { fill: #000; fill-opacity: 0.17; }
+.dino-back-light { fill: #fff; fill-opacity: 0.14; }
+.dino-highlight-shape { fill: #fff; fill-opacity: 0.2; }
+
+.dino-eye-white { fill: #fbf8f1; }
+.dino-pupil { fill: #1b1b1f; }
+.dino-hl { fill: #ffffff; opacity: 0.9; }
+
+.dino-eyelid { stroke: var(--dino-dark); stroke-width: 1.5; opacity: 0.5; }
+.dino-nostril { fill: rgba(0, 0, 0, 0.4); }
+.dino-mouth { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1.2; stroke-linecap: round; }
+
+.dino-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .12s ease;
+}
+.dino.blink .dino-eyes { transform: scaleY(0.08); }
+.dino-eyes-closed { display: none; }
+
+.dino-tail {
+  transform-box: fill-box;
+  transform-origin: 172px 96px;
+  animation: dinoTailWag 4s ease-in-out infinite;
+}
+@keyframes dinoTailWag {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+.dino-head {
+  transform-box: fill-box;
+  transform-origin: 70px 96px;
+  transition: transform .8s cubic-bezier(.4, 0, .2, 1);
+}
+
+.dino-prop {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .6s cubic-bezier(.4, 0, .2, 1),
+              transform .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+.dino[data-state="mic"]      .dino-prop-mic,
+.dino[data-state="brush"]    .dino-prop-brush,
+.dino[data-state="cap"]      .dino-prop-cap,
+.dino[data-state="hat"]      .dino-prop-hat,
+.dino[data-state="book"]     .dino-prop-book,
+.dino[data-state="gear"]     .dino-prop-gear,
+.dino[data-state="speech"]   .dino-prop-speech,
+.dino[data-state="envelope"] .dino-prop-envelope,
+.dino[data-state="sleep"]    .dino-prop-sleep {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dino[data-state="mic"] .dino-head {
+  animation: dinoTalk .8s ease-in-out infinite;
+}
+@keyframes dinoTalk {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.5px); }
+}
+
+.dino[data-state="sleep"] .dino-eyes { display: none; }
+.dino[data-state="sleep"] .dino-eyes-closed { display: block; }
+.dino[data-state="sleep"] .dino-head { transform: translateY(3px); }
+.dino[data-state="sleep"] {
+  animation-duration: 7s;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15));
+}
+.dino[data-state="sleep"] .dino-tail { animation-duration: 6s; }
+
+.dino-zzz {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  fill: var(--accent);
+  opacity: 0;
+}
+.dino[data-state="sleep"] .dino-zzz-1 { animation: zzzFloat 2.8s ease-in-out infinite; }
+.dino[data-state="sleep"] .dino-zzz-2 { animation: zzzFloat 2.8s ease-in-out infinite .5s; }
+.dino[data-state="sleep"] .dino-zzz-3 { animation: zzzFloat 2.8s ease-in-out infinite 1s; }
+@keyframes zzzFloat {
+  0%   { opacity: 0; transform: translate(0, 4px); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -16px); }
+}
+
+@keyframes dinoBreathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.5px); }
+}
+*/
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -726,14 +709,12 @@ html.js .card.reveal.visible:hover {
     transform: none;
     transition: none;
   }
-  html.js .card.reveal.visible {
-    animation: none;
-  }
+  html.js .card.reveal.visible { animation: none; }
   .theme-toggle svg,
   .hamburger-line,
-  .site-nav,
-  .gallery-modal-backdrop,
-  .gallery-modal-content {
+  .site-nav
+  /* .dino, .dino-eyes, .dino-tail, .dino-head, .dino-zzz, .dino-prop */
+  {
     transition: none;
     animation: none;
   }
@@ -769,14 +750,5 @@ html.js .card.reveal.visible:hover {
     width: 100%;
     padding-left: 60px;
   }
-  /* Modal pełnoekranowy na telefonie */
-  .gallery-modal-content {
-    width: 100vw;
-    height: 100vh;
-    margin: 0;
-    border-radius: 0;
-    border: 0;
-  }
-  .gallery-modal-header { padding: .75rem 1rem; }
-  .gallery-modal-close { width: 32px; height: 32px; font-size: 1.3rem; }
+  /* .dino { width: 110px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); } */
 }
