@@ -81,6 +81,10 @@
     <!-- ===== PORTFOLIO ===== -->
     <section id="portfolio" class="portfolio reveal">
       <h2>Portfolio</h2>
+      <p class="portfolio-intro">
+        Wybrane realizacje z ostatnich lat, pogrupowane według obszaru działalności.
+        Kliknij wybraną kartę, aby otworzyć projekt.
+      </p>
 
       <!-- ===== MONTAŻ WIDEO ===== -->
       <div class="portfolio-group">
@@ -572,9 +576,9 @@
         <article class="skill-card">
           <h3>Wideo</h3>
           <ul class="skill-list">
-            <li>Montaż wideo <span>(Adobe Premiere Pro)</span></li>
             <li>Tworzenie scenariuszy</li>
             <li>Praca według cudzego scenariusza</li>
+            <li>Montaż wideo <span>(Adobe Premiere Pro)</span></li>
             <li>Tworzenie prostych animacji</li>
             <li>Dodawanie napisów</li>
             <li>Tworzenie treści w nowoczesnym stylu</li>
@@ -681,15 +685,6 @@
   <footer>
     <p>© 2026 Błażej Grzywacz</p>
   </footer>
-
-  <!--
-  ===== ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE =====
-  <div id="dino" class="dino" data-state="idle" aria-hidden="true">
-    <svg class="dino-svg" viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg">
-      ...
-    </svg>
-  </div>
-  -->
 
   <script>
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -809,6 +804,17 @@
           .catch(function () {
             console.warn('Nie udało się pobrać miniaturki dla:', targetUrl);
           });
+      });
+    })();
+
+    // Kliknięcie w dowolnym miejscu karty otwiera link z karty
+    (function () {
+      document.querySelectorAll('.card').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return; // realny link obsłuży się sam
+          var link = card.querySelector('a');
+          if (link) link.click();
+        });
       });
     })();
   </script>
