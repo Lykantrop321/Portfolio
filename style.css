@@ -262,6 +262,7 @@ h2 {
 
 .about p { color: var(--muted); max-width: 65ch; }
 
+/* --- Edu listy --- */
 .edu-list {
   display: flex;
   flex-direction: column;
@@ -352,6 +353,7 @@ h2 {
   font-style: normal;
 }
 
+/* --- Portfolio --- */
 .portfolio-group { margin-bottom: 3.5rem; }
 .portfolio-group:last-child { margin-bottom: 0; }
 .group-title {
@@ -364,6 +366,10 @@ h2 {
   padding-bottom: .5rem;
   border-bottom: 1px solid var(--border);
 }
+
+/* --- Doświadczenie: grupy --- */
+.work-group { margin-bottom: 3.5rem; }
+.work-group:last-child { margin-bottom: 0; }
 
 .grid {
   display: grid;
@@ -456,6 +462,7 @@ h2 {
 }
 .card > a:hover { color: var(--accent); }
 
+/* --- Umiejętności --- */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -501,6 +508,7 @@ h2 {
   font-size: .82rem;
 }
 
+/* --- Zainteresowania --- */
 .interests-intro {
   color: var(--muted);
   max-width: 65ch;
@@ -531,10 +539,12 @@ h2 {
   transform: translateY(-2px) scale(1.04);
 }
 
+/* --- Kontakt --- */
 .contact p { margin-bottom: .5rem; color: var(--muted); }
 .contact a { color: var(--accent); transition: opacity .2s; }
 .contact a:hover { opacity: .75; }
 
+/* --- Footer --- */
 footer {
   text-align: center;
   padding: 2rem;
@@ -543,6 +553,7 @@ footer {
   font-size: .85rem;
 }
 
+/* --- Animacja sekcji --- */
 html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -624,7 +635,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   display: block;
   overflow: visible;
 }
-
 .dino-body { fill: var(--accent); }
 .dino-tail-shaft { fill: var(--accent); }
 .dino-osteoderm { fill: var(--dino-dark); }
@@ -632,15 +642,12 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
 .dino-belly-shade { fill: #000; fill-opacity: 0.17; }
 .dino-back-light { fill: #fff; fill-opacity: 0.14; }
 .dino-highlight-shape { fill: #fff; fill-opacity: 0.2; }
-
 .dino-eye-white { fill: #fbf8f1; }
 .dino-pupil { fill: #1b1b1f; }
 .dino-hl { fill: #ffffff; opacity: 0.9; }
-
 .dino-eyelid { stroke: var(--dino-dark); stroke-width: 1.5; opacity: 0.5; }
 .dino-nostril { fill: rgba(0, 0, 0, 0.4); }
 .dino-mouth { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1.2; stroke-linecap: round; }
-
 .dino-eyes {
   transform-box: fill-box;
   transform-origin: center;
@@ -648,7 +655,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
 }
 .dino.blink .dino-eyes { transform: scaleY(0.08); }
 .dino-eyes-closed { display: none; }
-
 .dino-tail {
   transform-box: fill-box;
   transform-origin: 172px 96px;
@@ -658,20 +664,17 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   0%, 100% { transform: rotate(-3.5deg); }
   50%      { transform: rotate(4deg); }
 }
-
 .dino-head {
   transform-box: fill-box;
   transform-origin: 70px 96px;
   transition: transform .8s cubic-bezier(.4, 0, .2, 1);
 }
-
 .dino-prop {
   opacity: 0;
   transform: translateY(6px);
   transition: opacity .6s cubic-bezier(.4, 0, .2, 1),
               transform .6s cubic-bezier(.4, 0, .2, 1);
 }
-
 .dino[data-state="mic"]      .dino-prop-mic,
 .dino[data-state="brush"]    .dino-prop-brush,
 .dino[data-state="cap"]      .dino-prop-cap,
@@ -684,7 +687,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   opacity: 1;
   transform: translateY(0);
 }
-
 .dino[data-state="mic"] .dino-head {
   animation: dinoTalk .8s ease-in-out infinite;
 }
@@ -692,7 +694,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-1.5px); }
 }
-
 .dino[data-state="sleep"] .dino-eyes { display: none; }
 .dino[data-state="sleep"] .dino-eyes-closed { display: block; }
 .dino[data-state="sleep"] .dino-head { transform: translateY(3px); }
@@ -701,7 +702,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15));
 }
 .dino[data-state="sleep"] .dino-tail { animation-duration: 6s; }
-
 .dino-zzz {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-weight: 700;
@@ -717,7 +717,6 @@ ANKYLOZAUR — ZAKOMENTOWANE NA RAZIE
   25%  { opacity: 1; }
   100% { opacity: 0; transform: translate(6px, -16px); }
 }
-
 @keyframes dinoBreathe {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-1.5px); }
